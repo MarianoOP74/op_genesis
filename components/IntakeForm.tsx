@@ -206,10 +206,16 @@ function withEmailFields(p: Record<string, string>): Record<string, string> {
   const summary = SUMMARY_LABELS.filter(([k]) => p[k])
     .map(([k, label]) => `${label}: ${p[k]}`)
     .join("\n");
+  const parts = p.name.split(/\s+/).filter(Boolean);
+  const primaryService = p.services.split(", ")[0] ?? "";
   return {
     ...p,
     email_subject: `New intake: ${p.organization} — ${p.lead_priority} priority`,
-    summary
+    summary,
+    // HubSpot-ready fields
+    last_name: parts.length > 1 ? parts.slice(1).join(" ") : "",
+    deal_name: `${p.organization} — ${primaryService}${p.services.includes(",") ? " +" : ""}`,
+    deal_priority: p.lead_priority === "High" ? "high" : p.lead_priority === "Medium" ? "medium" : "low"
   };
 }
 
