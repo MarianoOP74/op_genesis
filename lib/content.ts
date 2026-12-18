@@ -18,10 +18,11 @@ export const site = {
 
 /**
  * Zapier "Catch Hook" URL that receives intake form submissions.
- * Set NEXT_PUBLIC_ZAPIER_WEBHOOK_URL (e.g. in Vercel project settings) or paste the URL here.
- * While empty, the form falls back to opening a pre-filled email.
+ * NEXT_PUBLIC_ZAPIER_WEBHOOK_URL (e.g. in Vercel project settings) overrides it.
+ * If set to an empty string, the form falls back to opening a pre-filled email.
  */
-export const intakeWebhookUrl = process.env.NEXT_PUBLIC_ZAPIER_WEBHOOK_URL ?? "";
+export const intakeWebhookUrl =
+  process.env.NEXT_PUBLIC_ZAPIER_WEBHOOK_URL ?? "https://hooks.zapier.com/hooks/catch/28026602/4i34d8m/";
 export const careersMailto = `mailto:${site.email}?subject=${encodeURIComponent("Careers at OP Genesis")}`;
 
 export const counties = ["Orange", "Seminole", "Osceola", "Lake", "Volusia"];
