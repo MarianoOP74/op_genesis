@@ -170,6 +170,49 @@ function leadPriority(d: FormData): string {
   return "Normal";
 }
 
+const SUMMARY_LABELS: [string, string][] = [
+  ["name", "Name"],
+  ["title", "Title"],
+  ["organization", "Organization"],
+  ["organization_type", "Organization type"],
+  ["email", "Email"],
+  ["phone", "Phone"],
+  ["preferred_contact", "Preferred contact"],
+  ["lead_priority", "Lead priority"],
+  ["services", "Services"],
+  ["items_transported", "Items transported"],
+  ["pickup_locations", "Pickup locations"],
+  ["route_frequency", "Route frequency"],
+  ["pickups_per_day", "Pickups per day"],
+  ["pickup_time_windows", "Pickup windows"],
+  ["estimated_monthly_pickups", "Est. monthly pickups"],
+  ["stat_volume", "STAT volume"],
+  ["temperature_ranges", "Temperature ranges"],
+  ["pickup_area", "Pickup area"],
+  ["counties", "Counties"],
+  ["after_hours_weekend", "After-hours / weekend"],
+  ["start_timing", "Start timing"],
+  ["current_provider", "Current provider"],
+  ["pain_points", "Pain points"],
+  ["chain_of_custody", "Chain of custody"],
+  ["pilot_interest", "Pilot interest"],
+  ["notes", "Notes"],
+  ["reference_id", "Reference"],
+  ["submitted_at", "Submitted"]
+];
+
+/** Adds ready-to-use email fields so a Zapier email step needs only two inserted values. */
+function withEmailFields(p: Record<string, string>): Record<string, string> {
+  const summary = SUMMARY_LABELS.filter(([k]) => p[k])
+    .map(([k, label]) => `${label}: ${p[k]}`)
+    .join("\n");
+  return {
+    ...p,
+    email_subject: `New intake: ${p.organization} — ${p.lead_priority} priority`,
+    summary
+  };
+}
+
 function toPayload(d: FormData, ref: string): Record<string, string> {
   const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
   const list = (a: string[]) => a.join(", ");
@@ -432,7 +475,7 @@ export function IntakeForm() {
       return;
     }
 
-    const payload = toPayload(data, ref);
+    const payload = withEmailFields(toPayload(data, ref));
     setStatus({ kind: "sending" });
 
     if (!intakeWebhookUrl) {
