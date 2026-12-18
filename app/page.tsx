@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   IconBuildingHospital,
   IconChartBar,
@@ -15,9 +16,9 @@ import {
   IconTruckDelivery,
   IconUrgent
 } from "@tabler/icons-react";
-import { MobileMenu } from "@/components/MobileMenu";
 import { Photo } from "@/components/Photo";
-import { careersMailto, counties, demoMailto, faqs, site } from "@/lib/content";
+import { Emblem, Footer, Navigation, intakeHref } from "@/components/SiteChrome";
+import { counties, faqs } from "@/lib/content";
 
 // Service commitments included with every contract (not performance results).
 const stats = [
@@ -74,65 +75,6 @@ const services = [
   { icon: IconClipboardCheck, label: "Monthly Performance Reporting" }
 ];
 
-function Logo({ inverse = false }: { inverse?: boolean }) {
-  return (
-    <div className={`logo-wrap ${inverse ? "logo-wrap-dark" : ""}`}>
-      <img
-        src="/images/op-genesis-wordmark.webp"
-        alt="OP Genesis"
-        width={400}
-        height={64}
-        className="logo-wordmark"
-      />
-    </div>
-  );
-}
-
-function Emblem({ className = "" }: { className?: string }) {
-  return (
-    <img
-      src="/images/op-genesis-emblem.webp"
-      alt=""
-      width={640}
-      height={468}
-      loading="lazy"
-      decoding="async"
-      className={`select-none ${className}`}
-      aria-hidden="true"
-    />
-  );
-}
-
-function Navigation() {
-  return (
-    <header className="sticky top-0 z-50 h-16 border-b border-[var(--op-gray-border)] bg-white/95 px-6 backdrop-blur">
-      <nav className="mx-auto flex h-full max-w-[1100px] items-center justify-between">
-        <a href="#top" aria-label="OP Genesis home">
-          <Logo />
-        </a>
-        <div className="hidden items-center gap-6 md:flex">
-          <a className="nav-link" href="#solutions">
-            Solutions
-          </a>
-          <a className="nav-link" href="#services">
-            Services
-          </a>
-          <a className="nav-link" href="#about">
-            About
-          </a>
-          <a className="nav-link" href="#contact">
-            Contact
-          </a>
-          <a className="btn-primary px-[18px] py-2 text-[13px]" href="#contact">
-            Request a Demo
-          </a>
-        </div>
-        <MobileMenu />
-      </nav>
-    </header>
-  );
-}
-
 function HeroVisual() {
   return (
     <div className="hero-visual hero-photo-card">
@@ -170,9 +112,9 @@ function Hero() {
             performance report that shows exactly how every delivery went.
           </p>
           <div className="hero-actions mb-8 flex flex-wrap gap-3">
-            <a className="btn-primary px-6 py-3 text-[15px]" href="#contact">
+            <Link className="btn-primary px-6 py-3 text-[15px]" href={intakeHref}>
               Request a Demo
-            </a>
+            </Link>
             <a className="btn-secondary px-6 py-3 text-[15px]" href="#how-it-works">
               See How It Works
             </a>
@@ -578,87 +520,12 @@ function FinalCTA() {
           Schedule a 20-minute call. We&apos;ll review your routes and requirements and propose a no-risk 30–60 day
           pilot route — so you can judge us on tracked results, not promises.
         </p>
-        <a className="btn-teal px-8 py-3.5 text-[15px]" href={demoMailto}>
+        <Link className="btn-teal px-8 py-3.5 text-[15px]" href={intakeHref}>
           Book a Demo
-        </a>
+        </Link>
         <p className="mt-3.5 text-[13px] text-white/65">We aim to respond within one business day.</p>
       </div>
     </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="bg-[var(--op-navy-dark)] px-6 pb-8 pt-16">
-      <div className="mx-auto max-w-[1100px]">
-        <div className="grid grid-cols-4 gap-10 max-md:grid-cols-1">
-          <div>
-            <Logo inverse />
-            <p className="mt-3 text-[13px] text-white/70">Delivering Care. Every Time.</p>
-          </div>
-          <FooterColumn
-            title="Services"
-            links={["Specimen Transport", "Pharmacy Delivery", "STAT & Emergency", "Lab-to-Lab Transfer"]}
-          />
-          <div>
-            <h3 className="footer-heading">Company</h3>
-            <a className="footer-link" href="#about">
-              About Us
-            </a>
-            <a className="footer-link" href="#how-it-works">
-              Our Approach
-            </a>
-            <a className="footer-link" href={careersMailto}>
-              Careers
-            </a>
-            <a className="btn-teal mt-2 px-4 py-2 text-[13px]" href="#contact">
-              Request a Demo
-            </a>
-          </div>
-          <div>
-            <h3 className="footer-heading">Contact</h3>
-            <a className="footer-link" href={site.phoneHref}>
-              {site.phoneDisplay}
-            </a>
-            <a className="footer-link" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
-            <p className="m-0 text-[13px] leading-8 text-white/70">
-              {site.city}, {site.region} {site.postalCode}
-            </p>
-          </div>
-        </div>
-        <div className="mt-12 flex items-center justify-between gap-6 border-t border-white/10 pt-6 max-md:flex-col max-md:items-start">
-          <p className="m-0 flex flex-wrap gap-3 text-xs text-white/65">
-            <span>GPS-Tracked Routes</span>
-            <span>·</span>
-            <span>Electronic Chain of Custody</span>
-            <span>·</span>
-            <span>Monthly Performance Reports</span>
-          </p>
-          <p className="m-0 max-w-[520px] text-xs text-white/60">
-            OP Genesis Healthcare Logistics Solutions Serving Orlando, Orange County, Seminole County, Osceola County,
-            and central Florida.
-          </p>
-        </div>
-        <p className="mt-4 text-xs text-white/60">
-          © 2026 OP Genesis Healthcare Logistics Solutions. All rights reserved.
-        </p>
-      </div>
-    </footer>
-  );
-}
-
-function FooterColumn({ title, links }: { title: string; links: string[] }) {
-  return (
-    <div>
-      <h3 className="footer-heading">{title}</h3>
-      {links.map((link) => (
-        <a key={link} className="footer-link" href="#services">
-          {link}
-        </a>
-      ))}
-    </div>
   );
 }
 

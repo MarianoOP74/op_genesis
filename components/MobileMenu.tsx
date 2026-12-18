@@ -1,13 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { IconMenu2 } from "@tabler/icons-react";
 import { useRef } from "react";
 
 const links = [
-  { label: "Solutions", href: "#solutions" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" }
+  { label: "Solutions", href: "/#solutions" },
+  { label: "Services", href: "/#services" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" }
 ];
 
 export function MobileMenu() {
@@ -33,9 +34,9 @@ export function MobileMenu() {
             {link.label}
           </a>
         ))}
-        <a className="btn-primary mt-2 w-full px-4 py-2 text-[13px]" href="#contact" onClick={close}>
+        <Link className="btn-primary mt-2 w-full px-4 py-2 text-[13px]" href="/intake/" onClick={close}>
           Request a Demo
-        </a>
+        </Link>
       </div>
     </details>
   );

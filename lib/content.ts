@@ -16,7 +16,12 @@ export const site = {
     "GPS-tracked medical courier service with electronic chain of custody for hospitals, labs, and pharmacies in Orlando, FL. Monthly performance reports included. Request a demo."
 };
 
-export const demoMailto = `mailto:${site.email}?subject=${encodeURIComponent("OP Genesis Demo Request")}`;
+/**
+ * Zapier "Catch Hook" URL that receives intake form submissions.
+ * Set NEXT_PUBLIC_ZAPIER_WEBHOOK_URL (e.g. in Vercel project settings) or paste the URL here.
+ * While empty, the form falls back to opening a pre-filled email.
+ */
+export const intakeWebhookUrl = process.env.NEXT_PUBLIC_ZAPIER_WEBHOOK_URL ?? "";
 export const careersMailto = `mailto:${site.email}?subject=${encodeURIComponent("Careers at OP Genesis")}`;
 
 export const counties = ["Orange", "Seminole", "Osceola", "Lake", "Volusia"];
