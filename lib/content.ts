@@ -27,6 +27,17 @@ export const intakeWebhookUrl =
 /** Zapier workflow that creates the HubSpot contact, company and "New intake" deal (intake form only, not STAT). */
 export const crmWebhookUrl =
   process.env.NEXT_PUBLIC_CRM_WEBHOOK_URL ?? "https://hooks.zapier.com/hooks/catch/28026602/CB220HeU7TPKVOnRg/";
+/**
+ * Where existing clients sign in to their LaunchBay client portal.
+ * If the portal gets its own address (e.g. portal.opgenesis.com in LaunchBay's white-label settings),
+ * change it here or set NEXT_PUBLIC_CLIENT_PORTAL_URL.
+ */
+export const clientPortalUrl = process.env.NEXT_PUBLIC_CLIENT_PORTAL_URL ?? "https://app.launchbay.com/login";
+
+/** LaunchBay page where clients set (first time) or reset their portal password. */
+export const clientPortalResetUrl =
+  process.env.NEXT_PUBLIC_CLIENT_PORTAL_RESET_URL ?? "https://app.launchbay.com/forgot-password";
+
 export const careersMailto = `mailto:${site.email}?subject=${encodeURIComponent("Careers at OP Genesis")}`;
 
 export const counties = ["Orange", "Seminole", "Osceola", "Lake", "Volusia"];

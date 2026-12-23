@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { IconLock } from "@tabler/icons-react";
 import { MobileMenu } from "@/components/MobileMenu";
 import { careersMailto, site } from "@/lib/content";
 
 export const intakeHref = "/intake/";
 export const statHref = "/stat/";
+export const portalHref = "/portal/";
 
 export function Logo({ inverse = false }: { inverse?: boolean }) {
   return (
@@ -41,7 +43,7 @@ export function Navigation() {
         <Link href="/" aria-label="OP Genesis home">
           <Logo />
         </Link>
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="nav-items hidden items-center gap-6 md:flex max-lg:gap-4">
           <Link className="nav-link" href="/#solutions">
             Solutions
           </Link>
@@ -51,18 +53,24 @@ export function Navigation() {
           <Link className="nav-link" href="/#pricing">
             Pricing
           </Link>
-          <Link className="nav-link" href="/#about">
+          <Link className="nav-link max-lg:hidden" href="/#about">
             About
           </Link>
-          <Link className="nav-link" href="/#contact">
+          <Link className="nav-link max-lg:hidden" href="/#contact">
             Contact
           </Link>
           <Link className="nav-link nav-link-stat" href={statHref}>
             STAT Pickup
           </Link>
-          <Link className="btn-primary px-[18px] py-2 text-[13px]" href={intakeHref}>
-            Request a Demo
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link className="btn-secondary nav-portal px-3.5 py-2 text-[13px]" href={portalHref}>
+              <IconLock size={14} aria-hidden="true" />
+              Client Login
+            </Link>
+            <Link className="btn-primary px-[18px] py-2 text-[13px]" href={intakeHref}>
+              Request a Demo
+            </Link>
+          </div>
         </div>
         <MobileMenu />
       </nav>
@@ -105,6 +113,9 @@ export function Footer() {
             </a>
             <Link className="footer-link" href={statHref}>
               Request a STAT pickup
+            </Link>
+            <Link className="footer-link" href={portalHref}>
+              Client portal login
             </Link>
             <a className="footer-link" href={`mailto:${site.email}`}>
               {site.email}

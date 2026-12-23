@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { IconMenu2 } from "@tabler/icons-react";
+import { IconLock, IconMenu2 } from "@tabler/icons-react";
 import { useRef } from "react";
 
 const links = [
@@ -36,6 +36,10 @@ export function MobileMenu() {
             {link.label}
           </a>
         ))}
+        <Link className="btn-secondary mt-2 w-full px-4 py-2 text-[13px]" href="/portal/" onClick={close}>
+          <IconLock size={14} aria-hidden="true" />
+          Client Login
+        </Link>
         <Link className="btn-primary mt-2 w-full px-4 py-2 text-[13px]" href="/intake/" onClick={close}>
           Request a Demo
         </Link>
