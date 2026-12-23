@@ -23,6 +23,10 @@ export const site = {
  */
 export const intakeWebhookUrl =
   process.env.NEXT_PUBLIC_ZAPIER_WEBHOOK_URL ?? "https://hooks.zapier.com/hooks/catch/28026602/4i34d8m/";
+
+/** Zapier workflow that creates the HubSpot contact, company and "New intake" deal (intake form only, not STAT). */
+export const crmWebhookUrl =
+  process.env.NEXT_PUBLIC_CRM_WEBHOOK_URL ?? "https://hooks.zapier.com/hooks/catch/28026602/CB220HeU7TPKVOnRg/";
 export const careersMailto = `mailto:${site.email}?subject=${encodeURIComponent("Careers at OP Genesis")}`;
 
 export const counties = ["Orange", "Seminole", "Osceola", "Lake", "Volusia"];

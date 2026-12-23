@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { IconArrowLeft, IconArrowRight, IconCheck, IconLock, IconPhone } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
-import { counties, intakeWebhookUrl, site } from "@/lib/content";
+import { counties, crmWebhookUrl, intakeWebhookUrl, site } from "@/lib/content";
 import { estimateMonthly, usd, type Estimate } from "@/lib/pricing";
 
 /* ------------------------------------------------------------------ */
@@ -517,6 +517,10 @@ export function IntakeForm() {
     try {
       // Form-encoded body keeps this a "simple" request (no CORS preflight); Zapier parses each field.
       const res = await fetch(intakeWebhookUrl, { method: "POST", body: new URLSearchParams(payload) });
+      // CRM sync is best-effort: the email notification above is what must succeed.
+      if (crmWebhookUrl) {
+        fetch(crmWebhookUrl, { method: "POST", body: new URLSearchParams(payload), keepalive: true }).catch(() => {});
+      }
       if (!res.ok) throw new Error(String(res.status));
       clearDraft();
       setStatus({ kind: "sent", ref, viaEmail: false });
