@@ -16,6 +16,7 @@ import {
   IconTruckDelivery,
   IconUrgent
 } from "@tabler/icons-react";
+import { MobileSection } from "@/components/MobileSection";
 import { Photo } from "@/components/Photo";
 import { Emblem, Footer, Navigation, intakeHref, statHref } from "@/components/SiteChrome";
 import { counties, faqs } from "@/lib/content";
@@ -747,14 +748,33 @@ export default function Home() {
         <Hero />
         <StatsBar />
         <Problem />
-        <Solution />
-        <Pillars />
-        <MonthlyReport />
-        <Services />
-        <Pricing />
-        <Comparison />
-        <Why />
-        <WhoWeServe />
+        <div className="msec-group">
+          <p className="msec-group-title">Tap a topic to learn more</p>
+          <MobileSection label="How it works" teaser="Proactive delay alerts with a new ETA" anchor="how-it-works">
+            <Solution />
+          </MobileSection>
+          <MobileSection label="What sets us apart" teaser="Live tracking, dispatch, monthly reports" anchor="solutions">
+            <Pillars />
+          </MobileSection>
+          <MobileSection label="Monthly performance report" teaser="What every recurring client receives">
+            <MonthlyReport />
+          </MobileSection>
+          <MobileSection label="Services & service area" teaser="Specimens, pharmacy, STAT, temperature control" anchor="services">
+            <Services />
+          </MobileSection>
+          <MobileSection label="Pricing" teaser="Routes from $750/month · STAT from $75" anchor="pricing">
+            <Pricing />
+          </MobileSection>
+          <MobileSection label="Why not a delivery app?" teaser="OP Genesis vs. gig delivery apps">
+            <Comparison />
+          </MobileSection>
+          <MobileSection label="Why OP Genesis" teaser="Reliability over the lowest price">
+            <Why />
+          </MobileSection>
+          <MobileSection label="Who we serve" teaser="Labs, pharmacies, clinics, home health">
+            <WhoWeServe />
+          </MobileSection>
+        </div>
         <About />
         <FAQ />
         <FinalCTA />
