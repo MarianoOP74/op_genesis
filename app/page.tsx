@@ -90,6 +90,10 @@ function HeroVisual() {
         className="section-photo"
         priority
       />
+      <div className="hero-live-badge" aria-hidden="true">
+        <span className="live-dot" />
+        GPS-tracked route
+      </div>
     </div>
   );
 }
@@ -145,7 +149,7 @@ function StatsBar() {
         {stats.map((stat, index) => (
           <div
             key={stat.label}
-            className={`px-6 py-7 text-center ${
+            className={`stat-item px-6 py-7 text-center ${
               index !== stats.length - 1 ? "border-r border-[var(--op-gray-border)]" : ""
             } ${index === 1 ? "max-md:border-r-0" : ""} ${
               index < 2 ? "max-md:border-b max-md:border-[var(--op-gray-border)]" : ""
@@ -722,8 +726,8 @@ function FAQ() {
 function FinalCTA() {
   return (
     <section id="contact" className="relative overflow-hidden bg-[var(--op-navy)] px-6 py-20 text-center">
-      <Emblem className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.06]" />
-      <div className="relative mx-auto max-w-[520px]">
+      <Emblem className="cta-emblem pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.06]" />
+      <div className="final-cta-inner relative mx-auto max-w-[520px]">
         <h2 className="mx-auto mb-4 max-w-[480px] text-[26px] font-medium leading-[1.3] text-white">
           Built for healthcare networks that demand more than a driver.
         </h2>
