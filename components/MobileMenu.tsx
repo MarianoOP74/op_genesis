@@ -7,6 +7,7 @@ import { useRef } from "react";
 const links = [
   { label: "Solutions", href: "/#solutions" },
   { label: "Services", href: "/#services" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" }
 ];

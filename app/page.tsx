@@ -19,6 +19,7 @@ import {
 import { Photo } from "@/components/Photo";
 import { Emblem, Footer, Navigation, intakeHref } from "@/components/SiteChrome";
 import { counties, faqs } from "@/lib/content";
+import { rates, usd } from "@/lib/pricing";
 
 // Service commitments included with every contract (not performance results).
 const stats = [
@@ -247,7 +248,7 @@ function Solution() {
               <span className="status-pill">Proactive alert</span>
             </div>
             <p className="mb-2.5 text-[13px] leading-[1.6] text-[var(--op-gray-text)]">
-              Your specimen pickup from Lakeside Family Clinic is delayed by traffic on I-4. Your driver has been
+              Your 2:00 PM specimen pickup is delayed by traffic on I-4. Your driver has been
               re-routed and is en route.
             </p>
             <p className="mb-3.5 text-sm font-medium text-[var(--op-navy)]">New ETA: 2:16 PM</p>
@@ -415,6 +416,150 @@ function Services() {
   );
 }
 
+const whoWeServe = [
+  "Independent laboratories",
+  "Hospitals & health systems",
+  "Retail & specialty pharmacies",
+  "Home health agencies",
+  "Physician practices & clinics",
+  "Medical suppliers",
+  "Dental & veterinary practices",
+  "Clinical trial sites"
+];
+
+function WhoWeServe() {
+  return (
+    <section className="section-shell bg-white">
+      <div className="content-shell grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-12 max-md:grid-cols-1">
+        <div>
+          <p className="section-label">Who we serve</p>
+          <h2 className="section-title">A new Orlando courier. We&apos;ll earn your trust on a pilot route.</h2>
+          <div className="body-copy mt-6 max-w-[560px] space-y-4">
+            <p>
+              OP Genesis is a new, Orlando-based healthcare logistics company. You won&apos;t find borrowed hospital
+              logos or partnerships we haven&apos;t earned on this page.
+            </p>
+            <p>
+              Instead, we offer a no-risk 30–60 day pilot route. We track on-time rate, response time, and
+              chain-of-custody completeness from the first pickup, and share the results with you — so you can decide
+              on real numbers.
+            </p>
+          </div>
+        </div>
+        <div className="visual-card border border-[var(--op-gray-border)]">
+          <p className="micro-label">Built for</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {whoWeServe.map((segment) => (
+              <span key={segment} className="trust-pill rounded-full border border-[var(--op-gray-border)] px-3 py-1.5">
+                <span className="trust-check">
+                  <IconCheck size={11} aria-hidden="true" />
+                </span>
+                {segment}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  const r = rates;
+  return (
+    <section id="pricing" className="section-shell scroll-mt-16 bg-white">
+      <div className="content-shell">
+        <div className="section-heading-row">
+          <div>
+            <p className="section-label">Pricing</p>
+            <h2 className="section-title">Straightforward starting rates.</h2>
+          </div>
+          <p className="heading-sidecopy">
+            GPS tracking, electronic chain of custody, digital proof of delivery, and a monthly performance report are
+            included with every service — never an add-on.
+          </p>
+        </div>
+        <div className="mt-10 grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
+          <article className="price-card">
+            <h3 className="price-card-name">Recurring route</h3>
+            <p className="price-card-price">
+              {usd(r.recurring.monthlyMinimum)}
+              <span className="price-card-unit">/month</span>
+            </p>
+            <p className="price-card-body">
+              Daily Mon–Fri pickup at one location, up to {r.recurring.includedStops} stops a month.
+            </p>
+            <ul className="price-card-list">
+              <li>
+                Additional stops{" "}
+                <strong>
+                  {usd(r.recurring.extraStopLow)}–{usd(r.recurring.extraStopHigh)}
+                </strong>
+              </li>
+            </ul>
+          </article>
+          <article className="price-card">
+            <h3 className="price-card-name">STAT / rush</h3>
+            <p className="price-card-price">
+              from {usd(r.stat[0].price)}
+              <span className="price-card-unit">/run</span>
+            </p>
+            <p className="price-card-body">Dispatched immediately, priced by distance.</p>
+            <ul className="price-card-list">
+              {r.stat.map((band) => (
+                <li key={band.label}>
+                  {band.label} <strong>{usd(band.price)}</strong>
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="price-card">
+            <h3 className="price-card-name">Temperature-controlled</h3>
+            <p className="price-card-price">
+              +{usd(r.temperature.perDelivery)}
+              <span className="price-card-unit">/delivery</span>
+            </p>
+            <p className="price-card-body">Refrigerated, frozen, and controlled-temperature transport with logged readings.</p>
+            <ul className="price-card-list">
+              <li>
+                Dedicated cold-chain route <strong>from {usd(r.temperature.dedicatedMonthlyMinimum)}/mo</strong>
+              </li>
+            </ul>
+          </article>
+          <article className="price-card">
+            <h3 className="price-card-name">Dedicated multi-stop route</h3>
+            <p className="price-card-price">
+              from {usd(r.dedicated.monthlyLow)}
+              <span className="price-card-unit">/month</span>
+            </p>
+            <p className="price-card-body">
+              Scoped to your stop count, mileage, and service levels — for hospital networks and multi-site labs.
+            </p>
+            <ul className="price-card-list">
+              <li>
+                Typical range{" "}
+                <strong>
+                  {usd(r.dedicated.monthlyLow)}–{usd(r.dedicated.monthlyHigh)}+
+                </strong>
+              </li>
+            </ul>
+          </article>
+        </div>
+        <div className="mt-6 flex items-center justify-between gap-6 rounded-xl bg-[var(--op-gray-bg)] px-5 py-4 max-md:flex-col max-md:items-start">
+          <p className="m-0 max-w-[720px] text-[13px] leading-[1.7] text-[var(--op-gray-text)]">
+            After-hours and weekend service ({r.afterHours.window}): +{r.afterHours.percent}% or{" "}
+            {usd(r.afterHours.minimum)}, whichever is greater. Rates are starting rates; your quote depends on mileage,
+            volume, and handling requirements.
+          </p>
+          <Link className="btn-primary shrink-0 px-5 py-2.5 text-[14px]" href={intakeHref}>
+            Get your estimate
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Why() {
   return (
     <section className="section-shell bg-white">
@@ -541,7 +686,9 @@ export default function Home() {
         <Pillars />
         <MonthlyReport />
         <Services />
+        <Pricing />
         <Why />
+        <WhoWeServe />
         <About />
         <FAQ />
         <FinalCTA />

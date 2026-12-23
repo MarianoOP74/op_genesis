@@ -990,3 +990,104 @@ fieldset[aria-invalid="true"] .chip:not(:has(input:checked)) {
     padding: 9px 12px;
   }
 }
+
+.intake-estimate {
+  margin: 4px 0 20px;
+  border: 1px solid var(--op-gray-border);
+  border-left: 3px solid var(--op-teal);
+  border-radius: 0 12px 12px 0;
+  background: var(--op-gray-bg);
+  padding: 16px 18px;
+}
+
+.intake-estimate-label {
+  margin: 0;
+  color: var(--op-teal-dark);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.intake-estimate-value {
+  margin: 4px 0 8px;
+  color: var(--op-navy);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.intake-estimate-lines {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--op-navy);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.intake-estimate-note {
+  margin: 0;
+  color: var(--op-gray-text);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Pricing section */
+.price-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--op-gray-border);
+  border-radius: 14px;
+  background: var(--op-white);
+  padding: 22px;
+}
+
+.price-card-name {
+  margin: 0 0 6px;
+  color: var(--op-navy);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.price-card-price {
+  margin: 0;
+  color: var(--op-navy);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.price-card-unit {
+  color: var(--op-gray-text);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.price-card-body {
+  margin: 10px 0 0;
+  color: var(--op-gray-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.price-card-list {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--op-gray-border);
+  padding: 10px 0 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.price-card-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  color: var(--op-gray-text);
+}
+
+.price-card-list strong {
+  color: var(--op-navy);
+  font-weight: 500;
+}

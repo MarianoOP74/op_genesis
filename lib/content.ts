@@ -54,6 +54,11 @@ export const faqs = [
       "Yes. Every delivery includes digital chain of custody documentation with timestamped pickup and delivery confirmation, driver identification, and recipient sign-off. Records are summarized in your monthly report and available on request."
   },
   {
+    question: "How much does OP Genesis cost?",
+    answer:
+      "Recurring routes start at $750/month for a daily Monday–Friday pickup at one location (up to 22 stops), with additional stops at $18–$25. STAT deliveries are $75 for 0–15 miles, $125 for 16–40 miles, and $195 for 41–80 miles. Temperature-controlled transport adds $25 per delivery, and after-hours or weekend service adds 25% or $30, whichever is greater. Complete the intake form for an instant estimate."
+  },
+  {
     question: "How do I start service with OP Genesis?",
     answer:
       "Request a 20-minute call through our website. We'll review your pickup locations, delivery volume, and service requirements, then send a tailored proposal. New clients can start with a no-risk 30–60 day pilot route with tracked on-time, response-time, and chain-of-custody results."

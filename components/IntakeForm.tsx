@@ -4,6 +4,7 @@ import Link from "next/link";
 import { IconArrowLeft, IconArrowRight, IconCheck, IconLock, IconPhone } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { counties, intakeWebhookUrl, site } from "@/lib/content";
+import { estimateMonthly, usd, type Estimate } from "@/lib/pricing";
 
 /* ------------------------------------------------------------------ */
 /* Options                                                             */
@@ -179,6 +180,7 @@ const SUMMARY_LABELS: [string, string][] = [
   ["phone", "Phone"],
   ["preferred_contact", "Preferred contact"],
   ["lead_priority", "Lead priority"],
+  ["estimate_range", "Estimated monthly"],
   ["services", "Services"],
   ["items_transported", "Items transported"],
   ["pickup_locations", "Pickup locations"],
@@ -197,6 +199,7 @@ const SUMMARY_LABELS: [string, string][] = [
   ["chain_of_custody", "Chain of custody"],
   ["pilot_interest", "Pilot interest"],
   ["notes", "Notes"],
+  ["estimate_breakdown", "Estimate breakdown"],
   ["reference_id", "Reference"],
   ["submitted_at", "Submitted"]
 ];
@@ -219,7 +222,23 @@ function withEmailFields(p: Record<string, string>): Record<string, string> {
   };
 }
 
+function estimateFor(d: FormData): Estimate {
+  return estimateMonthly({
+    services: d.services,
+    frequency: d.frequency,
+    pickupsPerDay: d.pickupsPerDay,
+    statVolume: d.statVolume,
+    afterHours: d.afterHours
+  });
+}
+
+function rangeText(e: Estimate): string {
+  if (e.customOnly) return "Custom quote";
+  return e.low === e.high ? `${usd(e.low)}/month` : `${usd(e.low)}–${usd(e.high)}/month`;
+}
+
 function toPayload(d: FormData, ref: string): Record<string, string> {
+  const est = estimateFor(d);
   const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
   const list = (a: string[]) => a.join(", ");
   const recurring = d.services.includes("Scheduled recurring route");
@@ -227,6 +246,10 @@ function toPayload(d: FormData, ref: string): Record<string, string> {
     reference_id: ref,
     submitted_at: new Date().toISOString(),
     lead_priority: leadPriority(d),
+    estimate_range: rangeText(est),
+    estimate_monthly_low: est.customOnly ? "" : String(est.low),
+    estimate_monthly_high: est.customOnly ? "" : String(est.high),
+    estimate_breakdown: est.lines.join("\n"),
     name: d.name.trim(),
     first_name: d.name.trim().split(/\s+/)[0] ?? "",
     title: d.title.trim(),
@@ -513,11 +536,32 @@ export function IntakeForm() {
         <h2 ref={headingRef} tabIndex={-1} className="intake-step-title">
           {status.viaEmail ? "Almost done — send the email to finish." : `Thanks${firstName ? `, ${firstName}` : ""}. We have your request.`}
         </h2>
-        <p className="intake-copy">
-          {status.viaEmail
-            ? "Your email app should have opened with your answers filled in. Press send and we'll take it from there."
-            : "Here's what happens next:"}
-        </p>
+        {status.viaEmail ? (
+          <p className="intake-copy">
+            Your email app should have opened with your answers filled in. Press send and we&apos;ll take it from there.
+          </p>
+        ) : null}
+        {(() => {
+          const est = estimateFor(data);
+          return (
+            <div className="intake-estimate">
+              <p className="intake-estimate-label">Your estimated monthly cost</p>
+              <p className="intake-estimate-value">{est.customOnly ? "Custom quote" : rangeText(est)}</p>
+              {est.lines.length ? (
+                <ul className="intake-estimate-lines">
+                  {est.lines.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+              ) : null}
+              <p className="intake-estimate-note">
+                Based on our published starting rates and your answers. Your final quote depends on mileage, timing,
+                and handling requirements.
+              </p>
+            </div>
+          );
+        })()}
+        {!status.viaEmail ? <p className="intake-copy mb-1">Here&apos;s what happens next:</p> : null}
         {!status.viaEmail ? (
           <ol className="intake-next">
             <li>We review your answers and reach out within one business day.</li>

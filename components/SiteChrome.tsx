@@ -47,6 +47,9 @@ export function Navigation() {
           <Link className="nav-link" href="/#services">
             Services
           </Link>
+          <Link className="nav-link" href="/#pricing">
+            Pricing
+          </Link>
           <Link className="nav-link" href="/#about">
             About
           </Link>
