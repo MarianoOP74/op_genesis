@@ -293,7 +293,7 @@ function emailFallback(payload: Record<string, string>): string {
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
 
-function makeRef(): string {
+export function makeRef(): string {
   const d = new Date();
   const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
   return `OPG-${stamp}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
@@ -303,7 +303,7 @@ function makeRef(): string {
 /* Small field components                                              */
 /* ------------------------------------------------------------------ */
 
-function ChipGroup({
+export function ChipGroup({
   legend,
   hint,
   name,
@@ -363,7 +363,7 @@ function ChipGroup({
   );
 }
 
-function TextField({
+export function TextField({
   label,
   name,
   value,

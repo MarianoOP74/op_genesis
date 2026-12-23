@@ -3,6 +3,7 @@ import { MobileMenu } from "@/components/MobileMenu";
 import { careersMailto, site } from "@/lib/content";
 
 export const intakeHref = "/intake/";
+export const statHref = "/stat/";
 
 export function Logo({ inverse = false }: { inverse?: boolean }) {
   return (
@@ -56,6 +57,9 @@ export function Navigation() {
           <Link className="nav-link" href="/#contact">
             Contact
           </Link>
+          <Link className="nav-link nav-link-stat" href={statHref}>
+            STAT Pickup
+          </Link>
           <Link className="btn-primary px-[18px] py-2 text-[13px]" href={intakeHref}>
             Request a Demo
           </Link>
@@ -99,6 +103,9 @@ export function Footer() {
             <a className="footer-link" href={site.phoneHref}>
               {site.phoneDisplay}
             </a>
+            <Link className="footer-link" href={statHref}>
+              Request a STAT pickup
+            </Link>
             <a className="footer-link" href={`mailto:${site.email}`}>
               {site.email}
             </a>

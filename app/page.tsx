@@ -17,7 +17,7 @@ import {
   IconUrgent
 } from "@tabler/icons-react";
 import { Photo } from "@/components/Photo";
-import { Emblem, Footer, Navigation, intakeHref } from "@/components/SiteChrome";
+import { Emblem, Footer, Navigation, intakeHref, statHref } from "@/components/SiteChrome";
 import { counties, faqs } from "@/lib/content";
 import { rates, usd } from "@/lib/pricing";
 
@@ -504,7 +504,12 @@ function Pricing() {
               from {usd(r.stat[0].price)}
               <span className="price-card-unit">/run</span>
             </p>
-            <p className="price-card-body">Dispatched immediately, priced by distance.</p>
+            <p className="price-card-body">
+              Priced by distance.{" "}
+              <Link className="intake-link" href={statHref}>
+                Request a STAT pickup
+              </Link>
+            </p>
             <ul className="price-card-list">
               {r.stat.map((band) => (
                 <li key={band.label}>
@@ -555,6 +560,66 @@ function Pricing() {
             Get your estimate
           </Link>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const comparison: [string, string, string][] = [
+  ["Who carries it", "Trained drivers assigned to your account", "Whichever nearby driver accepts the job"],
+  ["Driver training", "HIPAA awareness and chain-of-custody training before any route", "Short in-app training, if any"],
+  ["Chain of custody", "Electronic signature and timestamp at every hand-off", "Photo at drop-off"],
+  ["Temperature-sensitive items", "Logged readings on every temperature-controlled run", "Usually not supported"],
+  ["When something goes wrong", "A named contact who calls you first", "App support chat"],
+  ["Accountability", "Monthly performance report and a no-risk pilot route", "Star ratings"],
+  ["Pricing", "Published rates, quoted up front", "Per-delivery fees that can change"]
+];
+
+function Comparison() {
+  return (
+    <section className="section-shell bg-[var(--op-gray-bg)]">
+      <div className="content-shell">
+        <div className="section-heading-row">
+          <div>
+            <p className="section-label">Why not a delivery app?</p>
+            <h2 className="section-title">Gig apps are built for takeout. Your specimens aren&apos;t takeout.</h2>
+          </div>
+          <p className="heading-sidecopy">
+            On-demand delivery apps are a good fit for routine prescriptions to patients&apos; homes. When a sample
+            can&apos;t be lost, delayed, or left warm, you need a courier that answers for every hand-off.
+          </p>
+        </div>
+        <div className="compare-wrap mt-10">
+          <table className="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">
+                  <span className="sr-only">Feature</span>
+                </th>
+                <th scope="col" className="compare-us">
+                  OP Genesis
+                </th>
+                <th scope="col">Typical gig delivery app</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map(([feature, us, them]) => (
+                <tr key={feature}>
+                  <th scope="row">{feature}</th>
+                  <td className="compare-us">
+                    <IconCheck size={14} aria-hidden="true" className="compare-check" />
+                    {us}
+                  </td>
+                  <td>{them}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-[12px] leading-[1.6] text-[var(--op-gray-text)]">
+          Gig app features vary by provider and market. Compared with general on-demand delivery platforms, not any
+          specific company.
+        </p>
       </div>
     </section>
   );
@@ -687,6 +752,7 @@ export default function Home() {
         <MonthlyReport />
         <Services />
         <Pricing />
+        <Comparison />
         <Why />
         <WhoWeServe />
         <About />
