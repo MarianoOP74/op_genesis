@@ -27,7 +27,7 @@ export function MobileSection({
     if (!anchor) return;
     const reveal = () => {
       setOpen(true);
-      requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView());
+      requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ behavior: "instant" }));
     };
     const onHash = () => {
       if (window.location.hash === `#${anchor}`) reveal();
@@ -47,11 +47,11 @@ export function MobileSection({
 
   const show = () => {
     setOpen(true);
-    requestAnimationFrame(() => bodyRef.current?.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => bodyRef.current?.scrollIntoView({ block: "start", behavior: "instant" }));
   };
   const hide = () => {
     setOpen(false);
-    requestAnimationFrame(() => barRef.current?.scrollIntoView({ block: "center" }));
+    requestAnimationFrame(() => barRef.current?.scrollIntoView({ block: "center", behavior: "instant" }));
   };
 
   return (
