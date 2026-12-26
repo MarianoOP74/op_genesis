@@ -10,12 +10,12 @@ import {
   IconSignature
 } from "@tabler/icons-react";
 import { Footer, Navigation } from "@/components/SiteChrome";
-import { clientPortalResetUrl, clientPortalUrl, site } from "@/lib/content";
+import { clientPortalUrl, clientPortalUsesPasswords, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Client Portal — OP Genesis",
   description:
-    "Sign in to your OP Genesis client portal, or set your password for the first time. Onboarding, agreements, route plans, and monthly performance reports in one place.",
+    "Sign in to your OP Genesis client portal: onboarding, agreements, route plans, and monthly performance reports in one place.",
   alternates: { canonical: "/portal/" },
   robots: { index: false }
 };
@@ -28,6 +28,49 @@ const inside = [
   { icon: IconFileText, text: "Shared files and delivery documentation" }
 ];
 
+function EmailLinkSteps() {
+  return (
+    <>
+      <h2 className="portal-card-title">How signing in works</h2>
+      <p className="portal-card-body">No password to remember.</p>
+      <ol className="portal-steps">
+        <li>
+          <strong>Click &ldquo;Sign in to your portal.&rdquo;</strong>{" "}If you&apos;ve signed in on this device
+          before, you&apos;ll go straight to your portal.
+        </li>
+        <li>
+          <strong>Enter your email</strong>{" "}— the same address your OP Genesis contact invited.
+        </li>
+        <li>
+          <strong>Open the sign-in email</strong>{" "}and click the link. It logs you in automatically. Check spam if
+          it doesn&apos;t arrive within a minute.
+        </li>
+      </ol>
+    </>
+  );
+}
+
+function PasswordSteps() {
+  return (
+    <>
+      <h2 className="portal-card-title">First time here? Set your password</h2>
+      <ol className="portal-steps">
+        <li>
+          <strong>Check your inbox.</strong>{" "}When we add you to the portal, you&apos;ll get an invitation email.
+          Click its button to choose your password.
+        </li>
+        <li>
+          <strong>Can&apos;t find it, or forgot your password?</strong>{" "}Click &ldquo;Sign in to your portal&rdquo;
+          and use the &ldquo;Forgot password&rdquo; link with the email address we invited.
+        </li>
+        <li>
+          <strong>Sign in</strong>{" "}with your email and password.
+        </li>
+      </ol>
+    </>
+  );
+}
+
 export default function PortalPage() {
   return (
     <>
@@ -37,8 +80,7 @@ export default function PortalPage() {
           <p className="section-label">Client portal</p>
           <h1 className="section-title">Welcome back.</h1>
           <p className="body-copy mt-3 max-w-[620px]">
-            Your OP Genesis client portal keeps onboarding, agreements, route plans, and reports in one place. It runs
-            on LaunchBay, our client portal partner, so you&apos;ll sign in on a LaunchBay page.
+            Your OP Genesis client portal keeps onboarding, agreements, route plans, and reports in one place.
           </p>
 
           <div className="mt-8 grid grid-cols-2 gap-5 max-md:grid-cols-1">
@@ -46,9 +88,11 @@ export default function PortalPage() {
               <span className="portal-card-icon">
                 <IconLogin size={20} aria-hidden="true" />
               </span>
-              <h2 className="portal-card-title">Already have a password?</h2>
+              <h2 className="portal-card-title">Sign in</h2>
               <p className="portal-card-body">
-                Sign in with the email address your OP Genesis contact invited to the portal.
+                {clientPortalUsesPasswords
+                  ? "Sign in with the email address your OP Genesis contact invited and your password."
+                  : "Enter the email address your OP Genesis contact invited, and we'll email you a secure sign-in link."}
               </p>
               <a className="btn-primary mt-auto w-full px-5 py-3 text-[15px]" href={clientPortalUrl}>
                 Sign in to your portal
@@ -59,23 +103,7 @@ export default function PortalPage() {
               <span className="portal-card-icon portal-card-icon-teal">
                 <IconKey size={20} aria-hidden="true" />
               </span>
-              <h2 className="portal-card-title">First time here? Set your password</h2>
-              <ol className="portal-steps">
-                <li>
-                  <strong>Check your inbox.</strong>{" "}When we add you to the portal, you&apos;ll get an invitation email
-                  from LaunchBay. Open it and follow the link to choose your password.
-                </li>
-                <li>
-                  <strong>Can&apos;t find it, or the link expired?</strong>{" "}Use the button below. Enter the same email
-                  address we invited, and you&apos;ll get a link to set a new password.
-                </li>
-                <li>
-                  <strong>Sign in</strong>{" "}with your email and new password.
-                </li>
-              </ol>
-              <a className="btn-secondary mt-auto w-full px-5 py-3 text-[15px]" href={clientPortalResetUrl}>
-                Set or reset my password
-              </a>
+              {clientPortalUsesPasswords ? <PasswordSteps /> : <EmailLinkSteps />}
             </section>
           </div>
 
@@ -94,14 +122,17 @@ export default function PortalPage() {
             <section className="portal-card portal-card-plain">
               <h2 className="portal-card-title">Need help signing in?</h2>
               <p className="portal-card-body">
-                If you weren&apos;t invited yet, or your email isn&apos;t recognized, contact us and we&apos;ll send a new
-                invitation.
+                If you haven&apos;t been invited yet, or your email isn&apos;t recognized, contact us and we&apos;ll
+                add you to the portal.
               </p>
               <div className="mt-2 flex flex-col gap-2 text-[14px]">
                 <a className="portal-help-link" href={site.phoneHref}>
                   {site.phoneDisplay}
                 </a>
-                <a className="portal-help-link" href={`mailto:${site.email}?subject=${encodeURIComponent("Client portal access")}`}>
+                <a
+                  className="portal-help-link"
+                  href={`mailto:${site.email}?subject=${encodeURIComponent("Client portal access")}`}
+                >
                   <IconMail size={16} aria-hidden="true" /> {site.email}
                 </a>
               </div>

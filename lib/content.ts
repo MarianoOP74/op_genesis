@@ -28,15 +28,18 @@ export const intakeWebhookUrl =
 export const crmWebhookUrl =
   process.env.NEXT_PUBLIC_CRM_WEBHOOK_URL ?? "https://hooks.zapier.com/hooks/catch/28026602/CB220HeU7TPKVOnRg/";
 /**
- * Where existing clients sign in to their LaunchBay client portal.
- * If the portal gets its own address (e.g. portal.opgenesis.com in LaunchBay's white-label settings),
- * change it here or set NEXT_PUBLIC_CLIENT_PORTAL_URL.
+ * OP Genesis client portal (LaunchBay). Clients sign in here; LaunchBay sends them to the right login page.
+ * If the portal moves to a custom domain (e.g. portal.opgenesis.com, LaunchBay Premium), change it here
+ * or set NEXT_PUBLIC_CLIENT_PORTAL_URL.
  */
-export const clientPortalUrl = process.env.NEXT_PUBLIC_CLIENT_PORTAL_URL ?? "https://app.launchbay.com/login";
+export const clientPortalUrl = process.env.NEXT_PUBLIC_CLIENT_PORTAL_URL ?? "https://opgenesis.launchportal.com";
 
-/** LaunchBay page where clients set (first time) or reset their portal password. */
-export const clientPortalResetUrl =
-  process.env.NEXT_PUBLIC_CLIENT_PORTAL_RESET_URL ?? "https://app.launchbay.com/forgot-password";
+/**
+ * false: clients sign in with a one-time email link (LaunchBay default, "magic links").
+ * true:  clients use a password (LaunchBay Settings > Portals > Portal Security, Premium plan).
+ * Controls the instructions shown on /portal/.
+ */
+export const clientPortalUsesPasswords = false;
 
 export const careersMailto = `mailto:${site.email}?subject=${encodeURIComponent("Careers at OP Genesis")}`;
 
