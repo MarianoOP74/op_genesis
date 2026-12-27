@@ -4,7 +4,7 @@ import Link from "next/link";
 import { IconCheck, IconPhone } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 import { ChipGroup, TextField, makeRef } from "@/components/IntakeForm";
-import { intakeWebhookUrl, site } from "@/lib/content";
+import { dispatchWebhookUrl, intakeWebhookUrl, site } from "@/lib/content";
 import { rates, usd } from "@/lib/pricing";
 
 const READY = ["Ready now", "Within 1 hour", "Later today"];
@@ -142,8 +142,13 @@ export function StatRequestForm() {
     }
     setStatus({ kind: "sending" });
     try {
-      const res = await fetch(intakeWebhookUrl, { method: "POST", body: new URLSearchParams(toPayload(data, ref)) });
+      const payload = toPayload(data, ref);
+      const res = await fetch(intakeWebhookUrl, { method: "POST", body: new URLSearchParams(payload) });
       if (!res.ok) throw new Error(String(res.status));
+      if (dispatchWebhookUrl) {
+        // Best-effort: creates the Detrack pickup and drop-off jobs. The email alert above is the source of truth.
+        fetch(dispatchWebhookUrl, { method: "POST", body: new URLSearchParams(payload), keepalive: true }).catch(() => {});
+      }
       setStatus({ kind: "sent", ref });
     } catch {
       setStatus({ kind: "error" });
@@ -163,6 +168,10 @@ export function StatRequestForm() {
         </p>
         <p className="intake-ref">
           Reference: <strong>{status.ref}</strong>
+        </p>
+        <p className="intake-copy">
+          Once a driver is assigned, we&apos;ll {data.email ? "email" : "text"} you a live tracking link. Clients can
+          also follow deliveries in their client portal.
         </p>
         <p className="intake-copy">
           Haven&apos;t heard from us in 15 minutes? Call{" "}
