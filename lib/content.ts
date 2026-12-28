@@ -26,7 +26,8 @@ export const intakeWebhookUrl =
 
 /** Zapier workflow that creates the HubSpot contact, company and "New intake" deal (intake form only, not STAT). */
 /** Zapier workflow that turns website STAT requests into Detrack pickup + drop-off jobs. Empty string disables it. */
-export const dispatchWebhookUrl = process.env.NEXT_PUBLIC_DISPATCH_WEBHOOK_URL ?? "";
+export const dispatchWebhookUrl =
+  process.env.NEXT_PUBLIC_DISPATCH_WEBHOOK_URL ?? "https://hooks.zapier.com/hooks/catch/28026602/AnloRqTF9PKX7mpJ/";
 
 export const crmWebhookUrl =
   process.env.NEXT_PUBLIC_CRM_WEBHOOK_URL ?? "https://hooks.zapier.com/hooks/catch/28026602/CB220HeU7TPKVOnRg/";
