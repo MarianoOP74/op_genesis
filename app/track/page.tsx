@@ -27,8 +27,8 @@ export default function TrackPage() {
           <p className="section-label">Live tracking</p>
           <h1 className="section-title">Track a delivery.</h1>
           <p className="body-copy mt-3 max-w-[620px]">
-            When your pickup is dispatched, we text and email you a secure live-tracking link. Open it, or paste it
-            below, to see your driver on the map and your proof of delivery.
+            Enter the reference number from your confirmation and the ZIP code where the delivery is going. You&apos;ll
+            see each step as it happens, your driver on the map while they&apos;re on the way, and proof of delivery.
           </p>
 
           <section className="portal-card mt-8">
@@ -50,17 +50,17 @@ export default function TrackPage() {
           <section className="portal-card portal-card-plain mt-5">
             <h2 className="portal-card-title">
               <IconClockHour4 size={18} className="mr-1 inline text-[var(--op-teal)]" aria-hidden="true" />
-              Didn&apos;t get a tracking link?
+              Can&apos;t find your reference number?
             </h2>
             <p className="portal-card-body">
-              Links are sent once a driver is assigned. Check your spam folder, or contact us with your reference
-              number and we&apos;ll resend it.
+              It&apos;s in your confirmation email and starts with STAT-. Can&apos;t find it? Call or email us and
+              we&apos;ll look it up.
             </p>
             <div className="mt-2 flex flex-wrap gap-4 text-[14px]">
               <a className="portal-help-link" href={site.phoneHref}>
                 {site.phoneDisplay}
               </a>
-              <a className="portal-help-link" href={`mailto:${site.email}?subject=${encodeURIComponent("Tracking link request")}`}>
+              <a className="portal-help-link" href={`mailto:${site.email}?subject=${encodeURIComponent("Tracking help")}`}>
                 <IconMail size={16} aria-hidden="true" /> {site.email}
               </a>
             </div>
